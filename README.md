@@ -252,15 +252,14 @@ The project can also be deployed using GitHub Pages.
 
 ## 🌐 Live Demo
 
-- 🌐 **GitHub Pages:** https://starvixhub.github.io/TYPE-RIOT-Interactive-Typography-Playground/
-- 🎨 **CodePen:** https://codepen.io/editor/sinarezaei/pen/01a25797-acf6-7d63-8571-b7a24b3c9d5b
+- 🌐 [GitHub Pages](https://starvixhub.github.io/TYPE-RIOT-Interactive-Typography-Playground/)
+- 🎨 [CodePen](https://codepen.io/editor/sinarezaei/pen/01a25797-acf6-7d63-8571-b7a24b3c9d5b)
 
 ## 📄 License
 
 This project is distributed under the MIT License.
 
-See the `LICENSE` file in the repository for details.
-
+See [`LICENSE`](https://github.com/Starvixhub/TYPE-RIOT-Interactive-Typography-Playground/blob/main/LICENSE) for details.
 ---
 
 ## Design & Development
@@ -269,8 +268,8 @@ See the `LICENSE` file in the repository for details.
 
 Designed & Developed by **Sina Rezaei**.
 
-- 🌐 **StarvixDev:** https://starvixdev.github.io/
-- 🚀 **StarvixHub:** https://starvixhub.github.io/
+- 🌐 [StarvixDev](https://starvixdev.github.io/)
+- 🚀 [StarvixHub](https://starvixhub.github.io/)
 
 Part of the StarvixHub creative development collection.
 
