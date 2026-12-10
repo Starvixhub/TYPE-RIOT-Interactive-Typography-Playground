@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030506">
+<title>TYPE RIOT — Interactive Typography Playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Type Riot home"><span class="brand-mark">✳</span><span>TYPE RIOT</span></a>
+    <span class="top-subtitle">Interactive Typography Playground</span>
+    <div class="top-actions">
+      <a href="https://github.com/" target="_blank" rel="noreferrer">◉ GitHub</a>
+      <a href="https://codepen.io/" target="_blank" rel="noreferrer">⬡ CodePen</a>
+      <button class="button button-lime" id="shareBtn">↗ Share</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <nav class="tool-nav" aria-label="Design tools">
+        <button class="nav-item active" data-tab="text">◉ <span>Text</span></button>
+        <button class="nav-item" data-tab="style">◈ <span>Style</span></button>
+        <button class="nav-item" data-tab="effects">✧ <span>Effects</span></button>
+        <button class="nav-item" data-tab="animation">↻ <span>Animation</span></button>
+        <button class="nav-item" data-tab="layout">▤ <span>Layout</span></button>
+      </nav>
+      <div class="preset-heading">PRESETS</div>
+      <div class="preset-list">
+        <button class="preset active" data-preset="default"><span class="preset-thumb thumb-default">TR</span><span>Default</span></button>
+        <button class="preset" data-preset="glitch"><span class="preset-thumb thumb-glitch">TR</span><span>Glitch</span></button>
+        <button class="preset" data-preset="melt"><span class="preset-thumb thumb-melt">M</span><span>Melt</span></button>
+        <button class="preset" data-preset="kinetic"><span class="preset-thumb thumb-kinetic">T!</span><span>Kinetic</span></button>
+        <button class="preset" data-preset="liquid"><span class="preset-thumb thumb-liquid">S</span><span>Liquid</span></button>
+      </div>
+      <div class="sidebar-footer"><div class="footer-meter"><span></span></div><p><span>✳</span> Create / Destroy / Repeat</p></div>
+    </aside>
+
+    <section class="main-stage">
+      <div class="editor-layout">
+        <section class="artboard" id="artboard" aria-label="Typography canvas">
+          <div class="artboard-top"><span>TYPE RIOT / INTERACTIVE TYPOGRAPHY PLAYGROUND</span><span id="slideNumber">01 / 05</span></div>
+          <div class="crosshair crosshair-a">＋</div><div class="crosshair crosshair-b">＋</div>
+          <div class="art-grid" id="artGrid"></div>
+          <div class="brush brush-one"></div><div class="brush brush-two"></div>
+          <div class="art-copy"><span>BIGGER<br>BOLDER<br>WEIRDER</span></div>
+          <div class="type-object" id="typeObject" tabindex="0" aria-label="Typography artwork. Drag to move.">
+            <div class="type-line type-line-one" id="lineOne">TYPE</div>
+            <div class="type-line type-line-two" id="lineTwo">RIOT</div>
+          </div>
+          <div class="artboard-bottom"><span>↖ DRAG / CLICK / EXPLORE</span><span class="motion-label">▥ <span>TYPOGRAPHY<br>IN MOTION</span></span></div>
+        </section>
+
+        <aside class="inspector">
+          <div class="inspector-tabs"><button class="inspector-tab selected" data-inspector="text">Text</button><button class="inspector-tab" data-inspector="style">Style</button></div>
+          <div class="inspector-content">
+            <section class="control-panel" data-panel="text">
+              <label class="field-label" for="contentInput">CONTENT</label>
+              <textarea id="contentInput" rows="2" maxlength="50">TYPE RIOT</textarea>
+              <label class="field-label" for="fontSelect">FONT</label>
+              <select id="fontSelect">
+                <option value="Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif">Impact</option>
+                <option value="'Barlow Condensed', Impact, sans-serif">Barlow Condensed</option>
+                <option value="'Arial Black', sans-serif">Arial Black</option>
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="Georgia, serif">Georgia</option>
+                <option value="'Courier New', monospace">Courier New</option>
+              </select>
+              <label class="field-label" for="weightSelect">WEIGHT</label>
+              <select id="weightSelect"><option value="900">Black</option><option value="700">Bold</option><option value="400">Regular</option></select>
+              <div class="range-control"><label class="field-label" for="sizeRange">SIZE <output id="sizeValue">120px</output></label><input id="sizeRange" type="range" min="36" max="180" value="120"></div>
+              <div class="range-control"><label class="field-label" for="spacingRange">LETTER SPACING <output id="spacingValue">-2px</output></label><input id="spacingRange" type="range" min="-10" max="16" value="-2"></div>
+              <div class="range-control"><label class="field-label" for="lineRange">LINE HEIGHT <output id="lineValue">0.88</output></label><input id="lineRange" type="range" min="55" max="140" value="88"></div>
+              <div class="control-group"><span class="field-label">ALIGNMENT</span><div class="align-options">
+                <button data-align="left" aria-label="Align left">☰</button><button data-align="center" class="chosen" aria-label="Align center">☰</button><button data-align="right" aria-label="Align right">☰</button>
+              </div></div>
+              <div class="control-group"><span class="field-label">COLOR</span><div class="color-options">
+                <button class="swatch lime chosen" data-color="#c6ff00" aria-label="Acid lime"></button><button class="swatch pink" data-color="#ff00a8" aria-label="Hot pink"></button><button class="swatch white" data-color="#f4f1e8" aria-label="Off white"></button><button class="swatch blue" data-color="#647cff" aria-label="Electric blue"></button><input type="color" id="customColor" value="#c6ff00" aria-label="Custom text color">
+              </div></div>
+            </section>
+
+            <section class="control-panel hidden" data-panel="style">
+              <span class="field-label">ART DIRECTION</span>
+              <div class="style-choices"><button data-artstyle="poster" class="choice selected">01 <span>Poster</span></button><button data-artstyle="outline" class="choice">02 <span>Outline</span></button><button data-artstyle="stack" class="choice">03 <span>Stacked</span></button></div>
+              <div class="range-control"><label class="field-label" for="rotationRange">ROTATION <output id="rotationValue">0°</output></label><input id="rotationRange" type="range" min="-15" max="15" value="0"></div>
+              <div class="range-control"><label class="field-label" for="roughnessRange">TEXTURE <output id="roughnessValue">35%</output></label><input id="roughnessRange" type="range" min="0" max="100" value="35"></div>
+              <div class="control-group"><span class="field-label">BACKGROUND</span><div class="color-options">
+                <button class="swatch bg-black chosen" data-bg="#030506" aria-label="Black background"></button><button class="swatch bg-paper" data-bg="#e8e7df" aria-label="Paper background"></button><button class="swatch bg-purple" data-bg="#20102c" aria-label="Purple background"></button>
+              </div></div>
+            </section>
+
+            <section class="control-panel hidden" data-panel="effects">
+              <span class="field-label">LIVE EFFECTS</span>
+              <label class="toggle-row">Glitch distortion <input type="checkbox" id="glitchToggle"><span></span></label>
+              <label class="toggle-row">Duplicate shadow <input type="checkbox" id="shadowToggle"><span></span></label>
+              <label class="toggle-row">Grain texture <input type="checkbox" id="grainToggle" checked><span></span></label>
+              <button class="button button-outline full-width" id="randomBtn">✳ Randomize design</button>
+            </section>
+
+            <section class="control-panel hidden" data-panel="animation">
+              <span class="field-label">MOTION ENGINE</span>
+              <select id="motionSelect"><option value="none">Still</option><option value="pulse">Pulse</option><option value="float">Float</option><option value="jitter">Jitter</option><option value="spin">Spin</option></select>
+              <div class="range-control"><label class="field-label" for="speedRange">SPEED <output id="speedValue">1.0s</output></label><input id="speedRange" type="range" min="3" max="30" value="10"></div>
+              <button class="button button-outline full-width" id="replayBtn">↻ Replay animation</button>
+            </section>
+
+            <section class="control-panel hidden" data-panel="layout">
+              <span class="field-label">CANVAS TOOLS</span>
+              <button class="button button-outline full-width" id="centerBtn">◎ Center artwork</button>
+              <button class="button button-outline full-width" id="resetBtn">↺ Reset design</button>
+              <button class="button button-outline full-width" id="gridBtn">▦ Toggle grid</button>
+              <p class="help-copy">Drag the artwork to reposition it. Use the controls to change its appearance.</p>
+            </section>
+          </div>
+          <div class="inspector-bottom"><span class="live-dot"></span> LIVE PREVIEW<button id="exportBtn">EXPORT CSS ↗</button></div>
+        </aside>
+      </div>
+
+      <footer class="feature-strip">
+        <article class="feature"><span class="feature-icon">✳</span><strong>Interactive.</strong><p>Move, click, drag. Typography reacts in real time.</p></article>
+        <article class="feature"><span class="feature-icon">✧</span><strong>Experimental.</strong><p>Break the rules. Create something unexpected.</p></article>
+        <article class="feature"><span class="feature-icon">◎</span><strong>Open Source.</strong><p>Built with HTML, CSS &amp; JavaScript.</p></article>
+        <div class="noise-note">↗ MAKE<br>SOME<br>NOISE</div>
+      </footer>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Project credits">
+    <div class="site-footer-project">
+      <span class="site-footer-name">TYPE RIOT</span>
+      <span class="site-footer-copy">© 2026 ALL RIGHTS RESERVED</span>
+    </div>
+
+    <div class="site-footer-credit">
+      DESIGNED &amp; DEVELOPED BY
+      <span class="site-footer-author">SINA REZAEI</span>
+    </div>
+
+    <nav class="site-footer-brands" aria-label="Creator brands">
+      <a href="https://starvixdev.github.io/" target="_blank" rel="noopener noreferrer">STARVIXDEV</a>
+      <span aria-hidden="true">✦</span>
+      <a href="https://starvixhub.github.io/" target="_blank" rel="noopener noreferrer">STARVIXHUB</a>
+    </nav>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-backdrop hidden" id="exportModal">
+  <section class="export-modal">
+    <div class="modal-heading"><strong>EXPORT STUDIO</strong><button id="closeModal" aria-label="Close export panel">✕</button></div>
+    <p>Your current typography styles, ready to use in another project.</p>
+    <pre id="cssOutput"></pre>
+    <div class="modal-actions"><button class="button button-outline" id="downloadBtn">Download CSS</button><button class="button button-lime" id="copyCssBtn">Copy CSS</button></div>
+  </section>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
