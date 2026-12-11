@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="TYPE%20RIOT%20Cover.png" alt="TYPE RIOT" width="100%">
+</p>
+
+
 # TYPE RIOT | Interactive Typography Playground
 
 **An interactive typography playground for experimenting with bold text, expressive visual styles, creative effects, and motion-based typography.**
